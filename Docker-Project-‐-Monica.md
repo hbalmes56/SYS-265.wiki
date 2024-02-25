@@ -34,3 +34,9 @@
  - I think from this mishap, my firewall was not working properly for some reason and my information was not displaying, so to solve this I simply created a new directory called TEST and copied my work into it.
  - This thankfully solved my problem and Monica was up and running after that!!
 
+
+***
+
+Here's a link to my video! It is a great rundown of everything and I went through to get this to work!
+https://champlain.instructuremedia.com/embed/a16a65f9-f4dd-4406-ad51-1a4539af435e
+
