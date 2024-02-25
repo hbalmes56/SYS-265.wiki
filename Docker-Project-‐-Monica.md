@@ -38,5 +38,6 @@
 ***
 
 Here's a link to my video! It is a great rundown of everything and I went through to get this to work!
+
 https://champlain.instructuremedia.com/embed/a16a65f9-f4dd-4406-ad51-1a4539af435e
 
