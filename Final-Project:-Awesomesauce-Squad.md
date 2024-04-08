@@ -68,3 +68,70 @@ AND
 
 ***
 
+ - We then set up our IP address for W1
+ - Under control panel, go into Network and Internet, Network and Sharing Center, Ethernet0, then Properties. 
+ - Double Click on Internet Protocol Version 4 (TCP/IPv4)
+ - From here fill in the following information...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/f11a1ece-37bd-46a8-8051-ba92b6a5251b)
+
+ - Feel free to restart the machine once more so the IP takes hold.
+
+***
+
+ - Now we can head over to our browser.
+ - BY typing our default gateways IP adress into the browser bar, we are redirected to the pfSense homepage.
+ - Follow the Images to configure pfSense properly... 
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/aca4318f-ec1d-4d5c-b834-6a57542ed88e)
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/3a3fc556-e743-4190-a406-6688aeac69e4)
+
+ - All the other options will be default configurations.
+ - Repeat the same Windows User and IP configuration steps in the W2 machine
+
+***
+### Prepping DC Machines
+
+ - Turn on and log into the DC workstations
+ - by using the sconfig command, enter the information below...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/64f43706-0c31-4d55-8bf2-ff4afc735d77)
+
+ - By entering these, they can be connected to the network and domain.
+
+***
+
+### Configuring ADDS
+
+ - Log into workstation MGMT
+ - Follow the same windows configuration steps for user and IP configuration
+ - By going into Server Manager, we can add our DC1 and DC2 machines to our known servers list
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/7380da07-6502-4f36-a3b2-1a61900f8b53)
+
+***
+
+ - From here, stay in Server Manager and go into Server Roles, and select these options... 
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/9cba868f-11bd-4ecb-9478-a933e56acb90)
+
+***
+
+ - Configure AD and DNS around the 172.16.1 network by adding new A records for each machine and specifying their Hostnames/IP Addresses
+ - Then add all machines that we have used so far to the DC1 and DC2 DNS
+ - We also made note that the DC machines functioned redundantly and all IPv4 static configurations used both DNS servers as primary and alternatives, like so...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/bd8b420e-45ca-4c00-a94d-9f816071cfe7)
+
+ - We finished up by adding all workstations to the domain
+ - Windows stations use the sconfig command and editing the settings within the GUI... OR by clicking on This PC (in file explorer), Properties, Change PC WorkGroup or Domain
+
+***
+
+### Issues along the way for this Milestone
+
+ - Windows not displaying the “Other User” option during sign in
+ - Both Admin accounts for the local machine and domain were named Administrator, causing login issues
+ - Was receiving Kerberos Authentication Errors from server manager when attempting to add DC-2 into my known server pool
+ - Was receiving Access Denied Errors from server manager when attempting to add DC-2 into my known server pool
