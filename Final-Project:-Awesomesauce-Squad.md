@@ -5,7 +5,7 @@
 
 ***
 
-## Milestone 1
+## MILESTONE 1
 
  - Provide a link to your group GitHub repo that shows:
  - Incorporates the following GitHub features: Wiki, Issues, Labels, Milestones, and Boards
@@ -139,7 +139,7 @@ AND
 ***
 ***
 
-## Milestone 2
+## MILESTONE 2
 
  - Provide a link to your team's GitHub repo that shows the build documentation for each system involved as well as the RVTM that is in progress for each system.
  - Provide a link to your group tech wiki that shows:
@@ -158,4 +158,8 @@ AND
  - MGMT02 configured
  - Reference Updated Network Diagram, different from Milestone 01
  - All Team Members present on their GitHub repo portions referencing their features listed above
+
+***
+
+### Configuring DHCP 1 & 2
 
