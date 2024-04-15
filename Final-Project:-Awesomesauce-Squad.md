@@ -11,6 +11,8 @@
 
 [Network Diagram](https://github.com/hbalmes56/SYS-265/blob/main/FINAL%3A%20NETWORK%20DIAGRAM)
 
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/40ca308b-9dd7-40e2-ae5f-8e2b4a31d4c5)
+
 ***
 
 ## MILESTONE 1
