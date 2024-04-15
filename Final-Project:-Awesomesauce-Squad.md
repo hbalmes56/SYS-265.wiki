@@ -1,10 +1,15 @@
-![cat](https://github.com/hbalmes56/SYS-265/assets/113155772/bc082e78-2c74-47d0-bd11-071d0129509d)
-
+![happy cat](https://github.com/hbalmes56/SYS-265/assets/113155772/1296e71f-797d-4ec6-b496-495f42a25dfc)
 
 # FINAL PROJECT
 
  - You and your team are going to build a medium-sized enterprise from scratch for a client over a period of some weeks. 
  - Your team will demonstrate your integration efforts to a client’s manager as part of user acceptance testing in a series of two milestones and a Final Deliverable. 
+
+***
+
+## NETWORK DIAGRAM
+
+[Network Diagram](https://github.com/hbalmes56/SYS-265/blob/main/FINAL%3A%20NETWORK%20DIAGRAM)
 
 ***
 
