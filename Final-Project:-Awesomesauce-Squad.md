@@ -135,3 +135,27 @@ AND
  - Both Admin accounts for the local machine and domain were named Administrator, causing login issues
  - Was receiving Kerberos Authentication Errors from server manager when attempting to add DC-2 into my known server pool
  - Was receiving Access Denied Errors from server manager when attempting to add DC-2 into my known server pool
+
+***
+***
+
+## Milestone 2
+
+ - Provide a link to your team's GitHub repo that shows the build documentation for each system involved as well as the RVTM that is in progress for each system.
+ - Provide a link to your group tech wiki that shows:
+ - Incorporates the following GitHub features: Wiki, Issues, Labels, Milestones and Boards
+ - Build documentation for each system involved
+ - Update RVTM that is in progress for each system
+ - Update Network Diagram with relevant details and design via https://www.planttext.com
+ - Example Network Diagram Here
+ - IPs, Hostnames, OS's, Services (some servers might have 2+ services, so include them as well)
+
+AND
+ - Quick Video proving:
+ - Redundant Linux DHCP works
+ - Ansible Controller and nodes are configured
+ - Util is domain joined
+ - MGMT02 configured
+ - Reference Updated Network Diagram, different from Milestone 01
+ - All Team Members present on their GitHub repo portions referencing their features listed above
+
