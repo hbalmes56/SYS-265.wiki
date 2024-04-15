@@ -1,3 +1,6 @@
+![cat](https://github.com/hbalmes56/SYS-265/assets/113155772/bc082e78-2c74-47d0-bd11-071d0129509d)
+
+
 # FINAL PROJECT
 
  - You and your team are going to build a medium-sized enterprise from scratch for a client over a period of some weeks. 
@@ -166,10 +169,65 @@ AND
  - Starting up for this part, we first powered on both DHCP machines
  - Run the command 'nmtui' to fill in the following networking information:
 
-DHCP1
+**DHCP1**
+
 ![image](https://github.com/hbalmes56/SYS-265/assets/113155772/14643928-ef8e-42a0-97d6-7a2ff7cf7c4a)
+
 ![image](https://github.com/hbalmes56/SYS-265/assets/113155772/0972e05a-6e06-4b2a-b0ac-651ecb44fa2e)
 
-DHCP2
+***
+
+**DHCP2**
+
 ![image](https://github.com/hbalmes56/SYS-265/assets/113155772/892f7288-1686-4c73-b574-bfd6607a7bdf)
+
 ![image](https://github.com/hbalmes56/SYS-265/assets/113155772/6286f543-e9a0-49fb-bf16-ca11dec9f903)
+
+***
+
+ - Then from MGMT we added DHCP to AD DS (adding them to our domain)
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/859cdb9d-5512-4815-bce3-8c9dc56ca4b4)
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/a7f4d05b-3d5e-40f2-881a-3fa14c7dbcae)
+
+***
+
+ - Then, going back to each of our DHCP machines, we need to install the services to be run...
+
+**sudo yum install dhcp**
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/090cc0f1-009c-400b-bad7-d2c05a47e081)
+
+***
+
+ - Configure DHCP services...
+
+**vi /etc/dhcp/dhcpd.conf**
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/1fed5999-7d86-4e15-afc4-af6d879f4503)
+
+***
+
+ - We can then start our service on both machines! 
+
+**systemctl start dhcpd**
+
+ - Enable it on boot using...
+
+**systemctl enable dhcpd**
+
+ - From here, run the following commands...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/43335b47-a927-459f-b383-1ccb1585ca5d)
+
+***
+
+ - Lastly, we can change our windows workstations from static IP's to using automatically obtaining them from the DHCP service. 
+ - After that we can run ipconfig /all to see the changes take affect.
+ - The images below can show both of these being done...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/6ca91b33-63c0-411f-a366-60d4b6d4bdc1)
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/6f2e268c-a890-4685-ac49-1eae7038c30a)
+
