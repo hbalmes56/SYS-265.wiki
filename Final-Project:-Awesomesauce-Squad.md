@@ -163,3 +163,13 @@ AND
 
 ### Configuring DHCP 1 & 2
 
+ - Starting up for this part, we first powered on both DHCP machines
+ - Run the command 'nmtui' to fill in the following networking information:
+
+DHCP1
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/14643928-ef8e-42a0-97d6-7a2ff7cf7c4a)
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/0972e05a-6e06-4b2a-b0ac-651ecb44fa2e)
+
+DHCP2
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/892f7288-1686-4c73-b574-bfd6607a7bdf)
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/6286f543-e9a0-49fb-bf16-ca11dec9f903)
