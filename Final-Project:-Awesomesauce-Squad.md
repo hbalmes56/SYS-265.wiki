@@ -312,3 +312,72 @@ AND
 
 ![image](https://github.com/hbalmes56/SYS-265/assets/113155772/c59c5b4d-08a8-4280-af80-2b4bba2e25f7)
 
+***
+
+ - Here are the final commands to run to finish setting up MGMT2
+
+**sudo adduser squad-adm**
+
+**sudo adduser deployer**
+
+**sudo visudo**
+
+ - Here's what it should look like...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/f0064966-0da8-4c6e-8222-d99b52f8e376)
+
+***
+
+### Configuring Ansible
+
+ - We need to finish up our milestone by setting up Ansible on MGMT2
+ - We made sure we are logged in as deployer
+ - First create a directory for ansible...
+
+**mkdir -p ansible/roles**
+
+**cd ansible/**
+
+(Now Ansible is ready to be installed)
+
+**sudo apt-add-repository ppa:ansible/ansible**
+
+**sudo apt update**
+
+**sudo apt install ansible**
+
+(Here we set up SSH Keypairs)
+
+**ssh-keygen -t rsa -b 4096**
+
+ - Here is what that looks like...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/dd6d8ea3-6150-4284-a963-361cca50b52d)
+
+ - After this there are a few more commands to successfully get ansible up and running...
+
+**ssh-copy-id -i /home/deployer/.ssh/id_rsa.pub deployer@172.16.1.75**
+
+**ssh-copy-id -i /home/deployer/.ssh/id_rsa.pub deployer@172.16.1.10**
+
+**ssh-copy-id -i /home/deployer/.ssh/id_rsa.pub deployer@172.16.1.10**
+
+**eval $(ssh-agent)**
+
+**ssh-add -t 14400**
+
+**sudo nano /etc/ansible/hosts**
+
+(There is a great tutorial for how to configure at [Digital Ocean](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-ansible-on-ubuntu-20-04))
+
+ - You should be able to ping using ansible!
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/31d942dc-e4a8-42b9-8414-96ac02809626)
+
+***
+
+### Issues Along the Way for this Milestone
+
+ - Had some issues with keypairing for ansible
+ - Networking Diagram posed issues with the code
+ - UML code would be altered and would display black-screen
