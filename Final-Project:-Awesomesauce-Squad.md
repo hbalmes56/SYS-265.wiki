@@ -241,3 +241,74 @@ AND
 ***
 
 ### Joining UTIL to Our Domain
+
+ - We are once again starting up our workstation and using the 'nmtui' command to configure the networking settings shown below...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/83fe98a1-9989-46d0-9ad7-088e4a3cc889)
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/fc09573d-9a95-4010-840b-274a723b6b1d)
+
+***
+
+ - We then went into MGMT1 to add our new workstation to our AD and our DNS
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/d453aa6e-2346-4565-80ae-5acf4f2d7908)
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/0d9b0230-f793-4850-846a-0acc2e6c34b6)
+
+***
+
+ - On UTIL, we are then going to run a couple commands to install the realm package...
+
+**yum update**
+
+**yum install realmd**
+
+**yum install oddjob oddjob-mkhomedir sssd samba-common-tools**
+
+ - These commands will install all the necessary components to run this next set of commands...
+
+**realm join squad.local -U Administrator**
+
+**realm list**
+
+ - Realm list will show us a successful join into the squad.local domain
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/9d5c5e14-fb8b-4f10-a046-d11ab16b8c75)
+
+(OR you can see that UTIL-squad has appeared within our AD)
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/b03bb4f2-6c4d-41c7-9cdb-0547366d2996)
+
+***
+
+### Configuring MGMT2
+
+ - We are going to start by installing ansible on MGMT2 by running the following commands...
+
+**cd /etc/netplan/**
+
+**sudo nano 00-installer-config.yaml**
+
+ - Add the following information...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/b2a944f8-e9f0-4195-a4e1-0e594f8c14ca)
+
+***
+
+ - Continue with these commands...
+
+**sudo netplan try**
+
+**sudo netplan apply**
+
+**sudo nano /etc/hostname**
+
+**hostname set-hostname mgmt2-squad**
+
+**sudo nano etc/cloud/cloud.cfg**
+
+ - Change preserve_hostname to **true**...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/c59c5b4d-08a8-4280-af80-2b4bba2e25f7)
+
