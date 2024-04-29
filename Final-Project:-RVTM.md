@@ -2,13 +2,17 @@
 
 | REQUIREMENT | DESCRIPTION | TEST |
 |-------------|-------------|------|
-|Redundant AD Infrastructure|Redundant AD infrastructure using DC1 + DC2. One should be able to turn off DC1 or DC2, and still be able to manage AD and login via W1 + W2 + MGMT1.|[REDUNDANT AD](https://github.com/hbalmes56/SYS-265/wiki/Final-Project:-Awesomesauce-Squad#configuring-adds)|
-|DHCP|DHCP1 and DHCP2 should provide DHCP services to your LAN. They should also be redundant. Turn off DHCP1 or 2 and ipconfig/release and /renew from W1.| |
-| | |
-| | |
-| | |
-| | |
-| | |
-| | |
-| | |
-| | |
+|1|Redundant AD infrastructure using DC1 + DC2. One should be able to turn off DC1 or DC2, and still be able to manage AD and login via W1 + W2 + MGMT1.|[REDUNDANT AD](https://github.com/hbalmes56/SYS-265/wiki/Final-Project:-Awesomesauce-Squad#configuring-adds)|
+|2|DHCP1 and DHCP2 should provide DHCP services to your LAN. They should also be redundant. Turn off DHCP1 or 2 and ipconfig/release and /renew from W1.|[DHCP](https://github.com/hbalmes56/SYS-265/wiki/Final-Project:-Awesomesauce-Squad#configuring-dhcp-1--2)|
+|3|MGMT2 will be an Ansible controller system that can control your entire domain, with the exception of Windows workstations and the firewall. You should be able to run interactive commands against all these systems.|[ANSIBLE](https://github.com/hbalmes56/SYS-265/wiki/Final-Project:-Awesomesauce-Squad#configuring-ansible)|
+|4|Util will be a system that you can provision with a new application via MGMT2 and Ansible. It can also be used to assist in meeting other requirements. Deploy an application that has not been covered in class to util using an Ansible playbook.|[UTIL](https://github.com/hbalmes56/SYS-265/wiki/Final-Project:-Awesomesauce-Squad#joining-util-to-our-domain)|
+|5|MGMT1, DC1, DC2, DFS1, DFS2 and your workstations represent your Active Directory Infrastructure. Your domain should be your groupname.local. Join all windows systems to the domain and at least one of your Linux systems.|[AD INFRASTRUCTURE](https://github.com/hbalmes56/SYS-265/wiki/Final-Project:-Awesomesauce-Squad#configuring-adds)|
+|6|Create an AD security group called linux-admins. Members of this group should be able to sudo to root on one of your Linux systems (this has some implied sub-requirements).|[AD SECURITY](https://github.com/hbalmes56/SYS-265/wiki/Final-Project:-Awesomesauce-Squad#linux-adm-security-group-creation)|
+|7|Install docker and a wiki/application of your choice on docker. (NOT WORDPRESS!)|[DOCKER](https://github.com/hbalmes56/SYS-265/wiki/Final-Project:-Awesomesauce-Squad#docker-download-and-installation)|
+|8|Create a Domain Group Policy that applies corporate wallpaper to W1 + W2 + MGMT1.|[CORPORATE WALLPAPER](https://github.com/hbalmes56/SYS-265/wiki/Final-Project:-Awesomesauce-Squad#group-policy-that-applies-corporate-wallpaper-to-w1-and-w2-and-mgmt)|
+|9|Create a Domain Group Policy that allows W1 + W2 to remote desktop between one another.|[REMOTE DESKTOP](https://github.com/hbalmes56/SYS-265/wiki/Final-Project:-Awesomesauce-Squad#create-a-domain-group-policy-that-allows-w1-and-w2-to-remote-desktop-between-one-another)|
+|10|Create a Domain group policy that moves W1 and W2 user profiles and home directories to a DFS share.|[PROFILES](https://github.com/hbalmes56/SYS-265/wiki/Final-Project:-Awesomesauce-Squad#windows-domain-user-using-ansible)|
+|11|Use Ansible to install an apt-package|[APT-PACKAGE](https://github.com/hbalmes56/SYS-265/wiki/Final-Project:-Awesomesauce-Squad#install-apt-package-using-ansible)|
+|12|Use Ansible to install a yum package.|[YUM-PACKAGE](https://github.com/hbalmes56/SYS-265/wiki/Final-Project:-Awesomesauce-Squad#install-yum-package-using-ansible)|
+|13|Use Ansible to add a new Linux local user can be an SSH user or one with a password.|
+|14|Use Ansible to add a new Windows domain user.|[DOMAIN USER](https://github.com/hbalmes56/SYS-265/wiki/Final-Project:-Awesomesauce-Squad#windows-domain-user-using-ansible)|
