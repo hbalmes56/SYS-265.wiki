@@ -592,3 +592,24 @@ OR
 ***
 
 ### Install APT Package using Ansible
+
+ - We need to first write up a playbook so we can install packages we need...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/bc5f4aa0-5d17-4b41-9fe2-c4d14c3a4bd4)
+
+ - Then we can run it against our inventory.txt so we can deploy it on the right hosts...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/7ed956ef-b1fe-4f02-8425-0c6cc55c58dd)
+
+ - use this command to run the playbook
+**ansible-playbook -i inventory.txt –ask-become-pass apt_package.yml** 
+ - Then use the **--ask-become-pass** so we can specify our root user login password for our Docker machine
+ - The playbook should run smoothly after this
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/54d951a5-a780-4306-a28e-b73280755bf0)
+
+ - You can also see that the python3 package is available to us on our Docker box...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/1e988985-cf8c-4ea9-9b44-4e70edb30ef1)
+
+***
