@@ -560,3 +560,35 @@ OR
 
 ***
 
+### Group Policy that Applies Corporate Wallpaper to W1 and W2 and MGMT
+
+ - First we need to prep DFS1 and DFS2 workstations with sconfig
+ - Input the following on both machines respectively
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/5351dee5-b001-4e1d-9bf6-56c432f3ee32)
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/db27de79-0277-42ee-a42b-c50ede1241c9)
+
+***
+
+ - Then go ahead and open server manager to add the File Service Tools and File Server Resource Manager Tools to MGMT
+ - Also add File Server and File Server Resource Manager on both FS machines
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/ae76d2f3-1c2f-445e-9f79-98e0905f9e43)
+
+ - Run the following command on both FS boxes
+**netsh advfirewall firewall set rule group=”Remote File Server Resource Manager Management” new enable=yes**
+ - Then go back to MGMT and head into Server Manager > File and Storage Services, and create a new SMB quick share and tie it to the DFS1 Box.
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/04b1cf43-8cd9-494a-9247-033f3bf35dc6)
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/13a0f0e1-073a-4e74-a811-b959f52a3c89)
+
+ - Then add our corporate image to share and set it as the wallpaper for W1 and W2. 
+ - We were unable to edit it on MGMT because windows is required and must be activated to do so.
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/c1ab69ce-2010-4885-89c2-cba048878a39)
+
+***
+
+### Install APT Package using Ansible
