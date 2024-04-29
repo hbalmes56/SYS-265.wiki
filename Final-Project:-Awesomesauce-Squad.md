@@ -1,3 +1,4 @@
+(use the links on the side to easily navigate the information... or scroll... I guess)
 ![happy cat](https://github.com/hbalmes56/SYS-265/assets/113155772/1296e71f-797d-4ec6-b496-495f42a25dfc)
 
 # FINAL PROJECT
