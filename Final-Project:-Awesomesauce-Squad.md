@@ -381,3 +381,109 @@ AND
  - Had some issues with keypairing for ansible
  - Networking Diagram posed issues with the code
  - UML code would be altered and would display black-screen
+
+***
+
+## MILESTONE 3
+
+ - Incorporating the following GitHub features: Wiki, Issues, Labels, Milestones and Boards
+ - Docker service is deployed
+ - DFS based profiles
+ - Ansible Services
+ - Ansible Users
+ - Group Policy completed
+ - Final Documentation Complete
+**AND**
+ - A video showing all we have completed.
+
+***
+
+### Configuring Docker
+
+ - First thing to do on our list was configure our Docker Machine
+ - First change the hostname of the machine within the following files:
+**vi /etc/hostname**
+**vi /etc/hosts**
+ - Then go ahead and create the PTR and A records for the Docker-squad machine
+ - It should look like this...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/6a7112f2-49e1-4ddb-81bd-d862c812bed0)
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/566f8e97-26c7-4061-b50d-ee7ced3d2da1)
+
+***
+
+ - Be sure to run **sudo apt update** and **sudo apt install network-manager** to ensure access to nmtui instead of using netplan
+ - Then edit the /etc/resolv.conf file so we can locate our nameservers and domain... like so...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/ed39d692-6ef2-4e99-8d7a-190f99ab6552)
+
+ - After this our netplan yaml file can be changed to this...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/3d685c43-b9e2-4458-8868-2eeefe4b8a1b)
+
+ - Be sure to **sudo netplan apply** to make sure changes take effect
+
+***
+
+### Joining Docker and UTIL to our Ansible Domain
+
+ - Create a deployer user on both boxes as the first step
+ - on the UTIL box, user the **useradd** command, which will then create a home directory for the user
+ - We use the **adduser** command on the Docker box to skip over this.
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/d1e9d790-3c63-407a-8df5-18b23715585a)
+
+ - Afterwards create a keypair on both boxes using the **ssh-copy-id** command 
+ - Add them both to our ansible inventory.txt file, which then allows us to ansible to all linux workstations inside our domain.
+ - It should look like this...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/9032a101-53b4-4b05-b361-f708a7adf293)
+
+***
+
+### ALL DOMAIN IS ANSIBLE JOINED
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/662b1b34-d6a6-4e3d-a8d4-e3420ecaef7d)
+
+***
+
+### Docker Download and Installation
+
+ - After fully configuring docker, we can then download the actual docker service onto it
+ - We used the following links to help out: [Digitalocean.com Community - How To Install and Use Docker on Ubuntu](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04)
+
+***
+
+ - We chose to run MONGODB as our container
+ - Start by pulling the image using this command:
+**docker pull mongo:latest**
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/2a5a9bb9-b75a-4c91-aa8d-b7b219dfc7d5)
+
+ - Once the pull is complete, we will create a directory for mongo with the following commands:
+**mkdir mongodir**
+**cd mongodir**
+ - Then run the image with this code:
+**docker run -d -p 2717:27017 -v ~/mongodir:/data/db –name squadmongo mongo:latest**
+ - Check to see that the image is running with **docker ps**
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/92577a34-88c2-4b57-9d71-0bbe9b630018)
+
+***
+
+ - Mongo should be accessible over a webpage now
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/e3a4e262-d94f-492e-b93e-02c3c813be1d)
+
+OR
+
+ - run the following commands in docker cli:
+**docker exec -it squadmongo bash**
+**mongosh**
+ - The first command brings us to our container while the second allows us to access DB
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/852a64e2-3f93-41c0-8dcf-98d1b731c250)
+
+***
+
