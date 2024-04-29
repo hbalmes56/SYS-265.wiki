@@ -613,3 +613,72 @@ OR
 ![image](https://github.com/hbalmes56/SYS-265/assets/113155772/1e988985-cf8c-4ea9-9b44-4e70edb30ef1)
 
 ***
+
+### Install YUM Package Using Ansible
+
+ - Write up another playbook so we can install the packages we want
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/c56112e4-28e0-4610-86ae-b8df8354abae)
+
+ - We will once again run it against inventory.txt
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/729bcf91-4250-47ef-8139-61470a5924f8)
+
+ - And here is the playbooks syntax
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/37f8b46c-57d5-4bd8-869f-338c428cea14)
+
+ - After this you can see that we have nginx installed on UTIL...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/5ce43807-ea43-4643-ac27-76bbd23f1f5e)
+
+***
+
+### Linux Local User Using Ansible
+
+ - Here is the playbook syntax to add a local linux user with Ansible...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/0beb805a-cdd8-472a-8ac7-d9d885b2c48e)
+
+ - after running it, we will get this output...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/f1d6ce0a-6ea7-467e-9c91-54436baa1f7e)
+
+ - After this you can see that the user "Bob" now exists on UTIL
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/05458144-d2a1-4bd1-af6b-f548d4bf895b)
+
+***
+
+### Windows Domain User Using Ansible
+
+ - We are installing the htop command to monitor our resource usage
+ - We do not currently possess the command on our UTIL Machine
+ - First we must create our ansible playbook to install it
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/7ea5803a-1a02-459d-a314-c4781901004e)
+
+ - We will execute it by running the following command:
+**ansible-playbook -i inventory.txt util_htop.yml**
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/de93737b-c90d-440c-b359-6be1ada0b78d)
+
+ - Now when we run the htop command on UTIL, we are brought to its resource management screen
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/5577fbaa-5713-41d2-bdd3-03ed95ce6be7)
+
+***
+
+ - We also need to Create a domain group policy that moves W1 and W2 user profiles and home directories to a DFS share
+ - We first need to create a new GPO within both W1 and W2 OU
+ - Then we need to edit this policy by following the next steps:
+ - Go into the Folder Redirection Tab...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/43088d06-f886-4d84-a159-bc993851cafc)
+
+ - Instruct the folders containing our user profiles and home directories to be redirected to our DFS share...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/6aefd339-e6a3-4677-8d0a-73be61f658ee)
+
+***
+
