@@ -14,5 +14,5 @@
 |10|Create a Domain group policy that moves W1 and W2 user profiles and home directories to a DFS share.|[PROFILES](https://github.com/hbalmes56/SYS-265/wiki/Final-Project:-Awesomesauce-Squad#windows-domain-user-using-ansible)|
 |11|Use Ansible to install an apt-package|[APT-PACKAGE](https://github.com/hbalmes56/SYS-265/wiki/Final-Project:-Awesomesauce-Squad#install-apt-package-using-ansible)|
 |12|Use Ansible to install a yum package.|[YUM-PACKAGE](https://github.com/hbalmes56/SYS-265/wiki/Final-Project:-Awesomesauce-Squad#install-yum-package-using-ansible)|
-|13|Use Ansible to add a new Linux local user can be an SSH user or one with a password.|
+|13|Use Ansible to add a new Linux local user can be an SSH user or one with a password.|[LINUX LOCAL USER](https://github.com/hbalmes56/SYS-265/wiki/Final-Project:-Awesomesauce-Squad#linux-local-user-using-ansible)|
 |14|Use Ansible to add a new Windows domain user.|[DOMAIN USER](https://github.com/hbalmes56/SYS-265/wiki/Final-Project:-Awesomesauce-Squad#windows-domain-user-using-ansible)|
