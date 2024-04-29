@@ -488,3 +488,75 @@ OR
 
 ***
 
+### Linux-adm Security Group Creation
+
+ - Create a group within both nameservers in AD USERS AND COMPUTERS
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/2bb7339f-0e98-4b8e-8f5b-163d2c1117ed)
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/4638531c-1720-4095-80af-bb51fa2c47bd)
+
+***
+
+ - Then we created a test user named linux-domain-user and added it to this group
+ - Alter the sudoers file with the following command:
+**sudo visudo**
+ - Add the following line to the bottom:
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/52749c27-0ebb-49f9-aab5-f020dc4b1571)
+
+ - Add the user to the wheel group as well
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/26b9da9b-6b36-4440-9390-dcad79124e7d)
+
+ - After all this we will have a domain account that can log into sudo on a linux machine!
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/e735d506-e5f9-47ab-bb8a-b968994ac3bf)
+
+***
+
+### Create a Domain Group Policy that Allows W1 and W2 to Remote Desktop Between One Another
+
+ - Start by going into server manager and installing group policy manager onto the MGMT machine
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/f4dd180d-6ca7-452b-bd82-c8b53e658f49)
+
+ - After create a new group in the AD
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/2e420534-bdba-48cf-a82a-47b55e922222)
+
+ - We created the group policy
+ - Then link it to this group...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/3ab3da69-073a-471a-9afa-29d0c7a03d54)
+
+***
+
+ - Then, go to: Computer Config > Policies > Administrative Templates > Windows Components > Remote Desktop Services > Remote Desktop Session Host > Connections
+ - Enable the following rule...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/d2086054-6bfe-4e31-9741-22d934071e15)
+
+ - Tie this rule to both of our workstations
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/c6fd55ce-29b9-4f17-acaa-16ed7eb58c58)
+
+***
+
+ - Enable this rule on both workstations...
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/0d8aa841-7233-4a05-a269-d6427911b675)
+
+***
+
+ - When prompted for an account to join with, use the administrative one
+ - Here are images of both workstations displaying the correct output
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/b5893ad7-ec95-4977-9b1b-1788131865e1)
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/7a86fba0-d3a9-4624-8679-380749018a68)
+
+![image](https://github.com/hbalmes56/SYS-265/assets/113155772/17046cce-6eb2-46bb-adde-47f48e509dfd)
+
+***
+
